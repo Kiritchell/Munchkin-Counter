@@ -13,7 +13,7 @@ A one-screen tabletop counter for Munchkin. Every player stays visible at once: 
 
 The current game autosaves on this device and syncs to the table code when the online store is available.
 
-The table layout is built for iPad mini in landscape and portrait: up to 6 players stay on one screen with no page scrolling. Standalone Add-to-Home-Screen mode keeps the title below the iPadOS status bar, including when the reported top inset is 0.
+The table layout is built for iPad mini in landscape and portrait: up to 6 players stay on one screen with no page scrolling. Standalone Add-to-Home-Screen mode, detected with `navigator.standalone` as well as `display-mode: standalone`, keeps the title and top buttons below the iPadOS status bar and multitasking dots, including when the reported top inset is 0.
 
 ## Develop
 
