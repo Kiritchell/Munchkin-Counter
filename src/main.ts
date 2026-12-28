@@ -917,8 +917,12 @@ app.addEventListener("keydown", (event) => {
 async function boot(): Promise<void> {
   const standalone =
     window.matchMedia("(display-mode: standalone)").matches ||
+    (window.navigator as Navigator & { standalone?: boolean }).standalone === true ||
     Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
-  if (standalone) document.documentElement.classList.add("standalone");
+  if (standalone) {
+    document.documentElement.classList.add("is-standalone");
+    document.documentElement.classList.add("standalone");
+  }
   syncChrome();
   render();
   const remote = await fetchRemote(state.tableId);

@@ -73,7 +73,7 @@ for (const vp of viewports) {
   await page.screenshot({ path: tableShot, fullPage: false });
 
   await page.evaluate(() => {
-    document.documentElement.style.setProperty("--safe-top", "24px");
+    document.documentElement.classList.add("is-standalone");
     document.documentElement.style.setProperty("--safe-bottom", "20px");
     document.documentElement.style.setProperty("--safe-left", "0px");
     document.documentElement.style.setProperty("--safe-right", "0px");
@@ -81,17 +81,26 @@ for (const vp of viewports) {
   const safe = await page.evaluate(() => {
     const title = document.querySelector(".brand strong");
     const topbar = document.querySelector(".topbar");
+    const buttons = [...document.querySelectorAll(".topbar button")];
     const titleBox = title?.getBoundingClientRect();
     const barBox = topbar?.getBoundingClientRect();
+    const minButtonTop = buttons.length
+      ? Math.min(...buttons.map((el) => el.getBoundingClientRect().top))
+      : 0;
     return {
       titleTop: titleBox?.top ?? 0,
       barTop: barBox?.top ?? 0,
+      minButtonTop,
       pageOverflow: document.documentElement.scrollHeight > window.innerHeight + 1,
+      cardsOverflow: [...document.querySelectorAll(".card")].some((card) => {
+        const r = card.getBoundingClientRect();
+        return r.bottom > window.innerHeight + 1 || r.top < -1;
+      }),
     };
   });
   await page.screenshot({ path: `${outDir}/${vp.name}_safe_area.png`, fullPage: false });
   await page.evaluate(() => {
-    document.documentElement.style.removeProperty("--safe-top");
+    document.documentElement.classList.remove("is-standalone");
     document.documentElement.style.removeProperty("--safe-bottom");
   });
 
@@ -117,9 +126,11 @@ const failed = results.filter((r) => {
     r.table.pageOverflow ||
     r.table.minArrow < 44 ||
     r.table.touchAction !== "manipulation" ||
-    r.safe.titleTop < 24 ||
-    r.safe.barTop < 24 ||
-    r.safe.pageOverflow;
+    r.safe.titleTop < 44 ||
+    r.safe.barTop < 44 ||
+    r.safe.minButtonTop < 44 ||
+    r.safe.pageOverflow ||
+    r.safe.cardsOverflow;
   const battleFail =
     !r.battle.battleOpen ||
     !r.battle.battleFits ||

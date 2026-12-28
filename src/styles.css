@@ -844,22 +844,34 @@ button { cursor: pointer; }
   .readout .compare { font-size: clamp(16px, 2.4vw, 24px); }
 }
 
-@media (display-mode: standalone) {
+/* iPadOS status bar + multitasking dots occupy ~36–44px. Keep the top
+   header and its buttons fully below that chrome on standalone Home Screen
+   apps and on touch / iPad viewports, including when the reported inset is 0. */
+:root {
+  --top-clearance: max(calc(env(safe-area-inset-top, 0px) + 16px), 44px);
+}
+
+@media (display-mode: standalone), (hover: none) and (pointer: coarse) {
   :root {
-    --safe-top: max(26px, env(safe-area-inset-top, 0px));
+    --safe-top: var(--top-clearance);
     --safe-bottom: max(12px, env(safe-area-inset-bottom, 0px));
   }
-  .app {
-    padding-top: max(26px, env(safe-area-inset-top, 0px));
+  .app,
+  .battle {
+    padding-top: var(--top-clearance);
   }
 }
 
+html.is-standalone,
 html.standalone {
-  --safe-top: max(26px, env(safe-area-inset-top, 0px));
+  --safe-top: var(--top-clearance);
   --safe-bottom: max(12px, env(safe-area-inset-bottom, 0px));
 }
-html.standalone .app {
-  padding-top: max(26px, env(safe-area-inset-top, 0px));
+html.is-standalone .app,
+html.is-standalone .battle,
+html.standalone .app,
+html.standalone .battle {
+  padding-top: var(--top-clearance);
 }
 
 @media (prefers-reduced-motion: reduce) {
