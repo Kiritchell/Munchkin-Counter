@@ -1,0 +1,22 @@
+{
+  "name": "Munchkin Counter",
+  "short_name": "Munchkin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14261c",
+  "theme_color": "#14261c",
+  "description": "One-screen Munchkin level, gear, strength, and battle counter for the whole table.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
